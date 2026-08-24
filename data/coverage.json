@@ -400,6 +400,30 @@
           "url": "https://ipurple.team/2026/08/11/mandatory-user-profile/"
         }
       ]
+    },
+    {
+      "techniqueID": "T1127.004",
+      "status": "done",
+      "score": 100,
+      "color": "#43a047",
+      "links": [
+        {
+          "label": "Text Template",
+          "url": "https://ipurple.team/2026/08/24/text-template/"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1112.001",
+      "status": "done",
+      "score": 100,
+      "color": "#43a047",
+      "links": [
+        {
+          "label": "Mandatory User Profile",
+          "url": "https://ipurple.team/2026/08/11/mandatory-user-profile/"
+        }
+      ]
     }
   ],
   "customTechniques": [
@@ -487,6 +511,38 @@
       ],
       "isSubtechnique": true,
       "parent": "T1003",
+      "platforms": [
+        "Windows"
+      ],
+      "url": "",
+      "description": "",
+      "custom": true
+    },
+    {
+      "id": "T1127.004",
+      "name": "Text Template",
+      "tactics": [
+        "stealth",
+        "execution"
+      ],
+      "isSubtechnique": true,
+      "parent": "T1127",
+      "platforms": [
+        "Windows"
+      ],
+      "url": "",
+      "description": "",
+      "custom": true
+    },
+    {
+      "id": "T1112.001",
+      "name": "Mandatory User Profile",
+      "tactics": [
+        "defense-impairment",
+        "persistence"
+      ],
+      "isSubtechnique": true,
+      "parent": "T1112",
       "platforms": [
         "Windows"
       ],
