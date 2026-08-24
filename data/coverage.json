@@ -361,6 +361,45 @@
       "status": "partial",
       "score": 50,
       "color": "#7c3aed"
+    },
+    {
+      "techniqueID": "T1204.002",
+      "status": "partial",
+      "score": 50,
+      "color": "#7c3aed",
+      "links": [
+        {
+          "label": "Provisioning Packages",
+          "url": "https://ipurple.team/2026/08/04/provisioning-packages/"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1127.001",
+      "status": "partial",
+      "score": 50,
+      "color": "#7c3aed"
+    },
+    {
+      "techniqueID": "T1127",
+      "links": [
+        {
+          "label": "Text Template",
+          "url": "https://ipurple.team/2026/08/24/text-template/"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1112",
+      "status": "partial",
+      "score": 50,
+      "color": "#7c3aed",
+      "links": [
+        {
+          "label": "Mandatory User Profile",
+          "url": "https://ipurple.team/2026/08/11/mandatory-user-profile/"
+        }
+      ]
     }
   ],
   "customTechniques": [
