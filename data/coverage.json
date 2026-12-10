@@ -424,6 +424,78 @@
           "url": "https://ipurple.team/2026/08/11/mandatory-user-profile/"
         }
       ]
+    },
+    {
+      "techniqueID": "T1098.004",
+      "status": "done",
+      "score": 100,
+      "color": "#43a047",
+      "links": [
+        {
+          "label": "SSH Authorized Keys",
+          "url": "https://ipurple.team/2026/12/10/ssh-authorized-keys/"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1059.001",
+      "status": "partial",
+      "score": 50,
+      "color": "#7c3aed",
+      "links": [
+        {
+          "label": "ScriptBlock Smuggling",
+          "url": "https://ipurple.team/2026/11/11/scriptblock-smuggling/"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1036.008",
+      "status": "partial",
+      "score": 50,
+      "color": "#7c3aed",
+      "links": [
+        {
+          "label": "Custom Extensions",
+          "url": "https://ipurple.team/2026/10/22/custom-extensions/"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1027.013",
+      "status": "done",
+      "score": 100,
+      "color": "#43a047",
+      "links": [
+        {
+          "label": "Dump Encoding Library",
+          "url": "https://ipurple.team/2026/09/21/dump-encoding-library/"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1685.010",
+      "status": "done",
+      "score": 100,
+      "color": "#43a047",
+      "links": [
+        {
+          "label": "Windows Security Center",
+          "url": "https://ipurple.team/2026/09/09/windows-security-center/"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1546.019",
+      "status": "done",
+      "score": 100,
+      "color": "#43a047",
+      "links": [
+        {
+          "label": "AMSI Provider",
+          "url": "https://ipurple.team/2026/07/13/amsi-provider/"
+        }
+      ]
     }
   ],
   "customTechniques": [
@@ -548,6 +620,52 @@
       ],
       "url": "",
       "description": "",
+      "custom": true
+    },
+    {
+      "id": "T1098.004",
+      "name": "SSH Authorized Keys",
+      "tactics": [
+        "persistence"
+      ],
+      "isSubtechnique": true,
+      "parent": "T1098",
+      "platforms": [
+        "Windows"
+      ],
+      "url": "",
+      "description": "Adds an attacker-controlled SSH public key to a Windows account's authorized_keys file after installing and starting the OpenSSH Server (sshd), granting key-based SSH access that persists independently of the account's password.",
+      "custom": true
+    },
+    {
+      "id": "T1685.010",
+      "name": "Windows Security Center",
+      "tactics": [
+        "defense-impairment"
+      ],
+      "isSubtechnique": true,
+      "parent": "T1685",
+      "platforms": [
+        "Windows"
+      ],
+      "url": "",
+      "description": "Registers a fake, signed antivirus product through the undocumented Windows Security Center (WSC) API (as in the 'defendnot' PoC), forcing Windows Defender into passive mode and degrading endpoint protection.",
+      "custom": true
+    },
+    {
+      "id": "T1546.019",
+      "name": "AMSI Provider",
+      "tactics": [
+        "persistence",
+        "privilege-escalation"
+      ],
+      "isSubtechnique": true,
+      "parent": "T1546",
+      "platforms": [
+        "Windows"
+      ],
+      "url": "",
+      "description": "Registers a malicious AMSI provider DLL under HKLM\\SOFTWARE\\Microsoft\\AMSI\\Providers via regsvr32. When a trigger string is scanned (for example typed into PowerShell) the provider executes attacker code, giving event-triggered execution and persistence.",
       "custom": true
     }
   ]
