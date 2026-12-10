@@ -438,18 +438,6 @@
       ]
     },
     {
-      "techniqueID": "T1059.001",
-      "status": "partial",
-      "score": 50,
-      "color": "#7c3aed",
-      "links": [
-        {
-          "label": "ScriptBlock Smuggling",
-          "url": "https://ipurple.team/2026/11/11/scriptblock-smuggling/"
-        }
-      ]
-    },
-    {
       "techniqueID": "T1036.008",
       "status": "partial",
       "score": 50,
@@ -494,6 +482,18 @@
         {
           "label": "AMSI Provider",
           "url": "https://ipurple.team/2026/07/13/amsi-provider/"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1685.011",
+      "status": "partial",
+      "score": 50,
+      "color": "#7c3aed",
+      "links": [
+        {
+          "label": "ScriptBlock Smuggling",
+          "url": "https://ipurple.team/2026/11/11/scriptblock-smuggling/"
         }
       ]
     }
@@ -666,6 +666,21 @@
       ],
       "url": "",
       "description": "Registers a malicious AMSI provider DLL under HKLM\\SOFTWARE\\Microsoft\\AMSI\\Providers via regsvr32. When a trigger string is scanned (for example typed into PowerShell) the provider executes attacker code, giving event-triggered execution and persistence.",
+      "custom": true
+    },
+    {
+      "id": "T1685.011",
+      "name": "ScriptBlock Smuggling",
+      "tactics": [
+        "defense-impairment"
+      ],
+      "isSubtechnique": true,
+      "parent": "T1685",
+      "platforms": [
+        "Windows"
+      ],
+      "url": "",
+      "description": "Manipulates the PowerShell Abstract Syntax Tree so the logged script text looks harmless while different instructions execute, bypassing AMSI inspection and making ScriptBlock (Event ID 4104) logging misleading to investigators.",
       "custom": true
     }
   ]
