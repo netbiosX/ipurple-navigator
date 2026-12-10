@@ -92,6 +92,81 @@ to MITRE — visitors all see the same thing and cannot change it.
 > new version. (Editing only `data/coverage.json` needs no bump — it's fetched
 > with `no-cache`.)
 
+## How to update coverage
+
+The live site is **read-only** — you can't edit it in the browser. What everyone
+sees is driven by one committed file, **`data/coverage.json`**. "Updating the
+live site" means changing that file and pushing; GitHub Pages redeploys in
+~1–3 minutes. Pick one of three ways:
+
+### Method A — Local navigator UI (recommended)
+
+Best for marking techniques and adding article links — it's visual and can't
+produce invalid JSON.
+
+```bash
+python -m http.server 8000 --bind 127.0.0.1   # then open http://localhost:8000
+```
+
+1. Editing is enabled only on `localhost`. Click a technique and set its status
+   (**Not started / Partial / Completed**), add iPurple article links, or use
+   **+ Technique** for a custom one.
+2. **Layer → Save coverage.json** and overwrite `data/coverage.json` with the
+   download.
+3. `git add data/coverage.json && git commit -m "update coverage" && git push`.
+
+### Method B — Edit on GitHub (no local tools)
+
+Open `data/coverage.json` in the GitHub web editor
+(`https://github.com/<you>/<repo>/edit/main/data/coverage.json`), edit the JSON
+(shapes below), and **Commit changes** to `main`. The deploy runs automatically.
+
+### Method C — Edit the file in a text editor
+
+Open `data/coverage.json`, edit, save, then the same `git add / commit / push`
+as Method A.
+
+### Coverage JSON shapes (for Methods B / C)
+
+**Mark a technique** — an object in the `"techniques"` array:
+
+```json
+{ "techniqueID": "T1059.001", "status": "done",
+  "links": [ { "label": "Article Title", "url": "https://ipurple.team/..." } ] }
+```
+
+- `status`: `"done"` (green), `"partial"` (purple), or omit for not-started.
+- `links` is optional. You can drop `score`/`color` — the app recomputes them.
+
+**Add a custom technique** (only when it is *not* already a MITRE ID) — an object
+in the `"customTechniques"` array, **plus** a matching entry in `"techniques"`
+for its status/links:
+
+```json
+{ "id": "T1685.011", "name": "My Technique", "tactics": ["defense-impairment"],
+  "isSubtechnique": true, "parent": "T1685", "platforms": ["Windows"],
+  "url": "", "description": "What it does.", "custom": true }
+```
+
+Valid `tactics` short names: `initial-access`, `execution`, `persistence`,
+`privilege-escalation`, `stealth`, `defense-impairment`, `credential-access`,
+`discovery`, `lateral-movement`, `collection`, `command-and-control`,
+`exfiltration`, `impact`.
+
+### Before you push (Methods B / C)
+
+Bad JSON breaks the file. Validate locally:
+
+```bash
+node -e "JSON.parse(require('fs').readFileSync('data/coverage.json'))"   # prints nothing if valid
+```
+
+> **Keeping local and live in sync:** the browser keeps its own working copy in
+> `localStorage`. If you hand-edit `data/coverage.json` (Method B/C) *and* also
+> edit in the local UI, they can drift. Pick one method; or after a hand-edit,
+> open the local UI and do **Layer → Import** on `data/coverage.json` first so the
+> browser matches before you continue.
+
 ## Customizing — edit `js/config.js`
 
 | What | Where |
