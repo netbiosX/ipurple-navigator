@@ -487,9 +487,9 @@
     },
     {
       "techniqueID": "T1685.011",
-      "status": "partial",
-      "score": 50,
-      "color": "#7c3aed",
+      "status": "done",
+      "score": 100,
+      "color": "#43a047",
       "links": [
         {
           "label": "ScriptBlock Smuggling",
